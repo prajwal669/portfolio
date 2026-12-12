@@ -1,169 +1,212 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prajwal T D | Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
-      color: #333;
-    }
-
-    header {
-      background: linear-gradient(135deg, #0a66c2, #004182);
-      color: #fff;
-      padding: 60px 20px;
-      text-align: center;
-    }
-
-    header h1 {
-      margin-bottom: 10px;
-      font-size: 40px;
-    }
-
-    header p {
-      font-size: 18px;
-      opacity: 0.9;
-    }
-
-    section {
-      padding: 35px 25px;
-      max-width: 1000px;
-      margin: 30px auto;
-      background: #fff;
-      border-radius: 14px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-    }
-
-    h2 {
-      color: #0a66c2;
-      margin-bottom: 20px;
-    }
-
-    ul {
-      list-style: none;
-      padding: 0;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 15px;
-    }
-
-    ul li {
-      background: #f0f4ff;
-      padding: 15px;
-      border-radius: 10px;
-      text-align: center;
-      font-weight: 500;
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-
-    ul li:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-    }
-
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-    }
-
-    .project-card {
-      background: #f9f9f9;
-      padding: 20px;
-      border-radius: 12px;
-      border-left: 5px solid #0a66c2;
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-
-    .project-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
-    }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      background: #0a66c2;
-      color: #fff;
-      margin-top: 40px;
-    }
-
-    a {
-      color: #0a66c2;
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    a:hover { text-decoration: underline; }
-
-    @media (max-width: 600px) {
-      header h1 { font-size: 28px; }
-      header p { font-size: 16px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prajwal T D, Python developer</title>
+<meta name="description" content="Python developer in Mysuru building FastAPI, MySQL and RAG applications. Open to entry-level roles.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#141c4a;--soft:#505a80;--line:#d5dcec;--blue:#2f45d8;--mark:#ffcb3d}
+:root[data-theme=dark]{--bg:#0e1433;--card:#171f47;--ink:#eef1ff;--soft:#aab3d9;--line:#2c3668;--blue:#98a8ff;--mark:#8a6400}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:800;letter-spacing:-.025em}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;margin-bottom:28px}
+h3{font-size:1.45rem}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1080px;margin:auto;padding-inline:20px}
+#bar{position:fixed;top:0;left:0;height:4px;background:var(--mark);width:0;z-index:9}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:20px;align-items:center;min-height:64px;flex-wrap:wrap}
+nav b{margin-right:auto;font-family:"Bricolage Grotesque";font-size:1.15rem}
+nav a{color:var(--ink);text-decoration:none;font-weight:500}
+nav a.on{box-shadow:inset 0 -.45em var(--mark)}
+button,.btn{font:600 .95rem "Instrument Sans",system-ui;cursor:pointer;border:1.5px solid var(--ink);background:none;color:var(--ink);border-radius:8px;padding:9px 16px;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:var(--ink);color:var(--bg)}
+.primary{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:center;padding-block:64px}
+.hero p{font-size:1.15rem;color:var(--soft);max-width:34em;margin:18px 0 26px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.photo{position:relative;max-width:340px;width:100%;justify-self:end}
+.photo::before{content:"";position:absolute;inset:18px -14px -14px 18px;background:var(--mark);border-radius:200px 200px 14px 14px}
+.photo img{position:relative;width:100%;height:auto;display:block;border-radius:200px 200px 14px 14px;background:#fff}
+h1 span{display:inline-block;animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(.5em)}}
+section{padding:64px 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+.ask .row{margin-bottom:16px}
+.ask form{display:flex;gap:8px;margin-bottom:18px}
+input,textarea{font:inherit;width:100%;padding:11px 13px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+#ans{min-height:5em;font-size:1.15rem}
+#ans button{margin-top:12px;font-size:.85rem;padding:5px 10px}
+.hit{animation:hl 3s ease}
+@keyframes hl{15%,75%{background:var(--mark)}}
+.project{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-bottom:24px}
+.project p,.project ul{color:var(--soft);margin:12px 0}
+.project ul{padding-left:18px}
+.demo{background:var(--bg);border-radius:12px;padding:18px;align-self:start}
+.steps{list-style:none;padding:0;margin-bottom:14px}
+.steps li{padding:8px 12px;border-left:4px solid var(--line);transition:.3s}
+.steps li.on{border-color:var(--mark);background:var(--card);font-weight:600}
+svg{width:100%;height:auto;display:block;margin-bottom:12px}
+.road{stroke:var(--line);stroke-width:9;fill:none}
+#route{stroke:var(--blue);stroke-width:4;fill:none;stroke-dasharray:400;stroke-dashoffset:400}
+.go #route{animation:draw 1.8s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+#sos{fill:#e0453a}
+.go #ring{animation:ping 1.2s ease-out 3}
+#ring{fill:none;stroke:#e0453a;stroke-width:3;opacity:0;transform-origin:60px 150px}
+@keyframes ping{from{opacity:1;transform:scale(.3)}to{opacity:0;transform:scale(2.6)}}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.skills{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0}
+.skills li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;transition:opacity .3s,transform .3s}
+.skills li.off{opacity:.2;transform:scale(.94)}
+.time{border-left:3px solid var(--line);padding-left:24px}
+.time article{position:relative;margin-bottom:30px}
+.time article::before{content:"";position:absolute;left:-33px;top:5px;width:15px;height:15px;border-radius:50%;background:var(--mark)}
+.time p{color:var(--soft)}
+#contact form{display:grid;gap:12px;max-width:560px;margin-top:22px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--soft)}
+@media(max-width:760px){.hero,.project{grid-template-columns:1fr}.photo{justify-self:center;max-width:270px}nav .wrap{gap:14px;padding-block:8px;font-size:.9rem}nav{position:static}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}#route{stroke-dashoffset:0}}
+</style>
 </head>
 <body>
+<div id="bar"></div>
+<nav><div class="wrap">
+<b>Prajwal T D</b>
+<a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+<button id="theme" type="button">Dark mode</button>
+</div></nav>
 
-  <header>
-    <h1>Prajwal T D</h1>
-    <p>Web Developer | Computer Science Student</p>
-    <div style="margin-top:20px;">
-      <a href="https://github.com/prajwal669" target="_blank" style="margin:0 10px;"><i class="fab fa-github"></i> GitHub</a>
-      <a href="https://www.linkedin.com/in/prajwal-t-d" target="_blank" style="margin:0 10px;"><i class="fab fa-linkedin"></i> LinkedIn</a>
-      <a href="mailto:prajwaltd992@gmail.com" style="margin:0 10px;"><i class="fas fa-envelope"></i> Email</a>
-    </div>
-  </header>
+<main>
+<header class="wrap hero">
+<div>
+<h1><span>I build Python</span> <span style="animation-delay:.12s">apps that answer</span> <span style="animation-delay:.24s">real questions.</span></h1>
+<p>I'm Prajwal, a 2026 Computer Science and Business Systems graduate in Mysuru, looking for an entry-level software or AI role.</p>
+<div class="row"><a class="btn primary" href="Prajwal_TD_Resume.pdf" download>Download resume</a><a class="btn" href="https://github.com/prajwal669">GitHub</a><a class="btn" href="https://linkedin.com/in/prajwal-t-d-pr07">LinkedIn</a></div>
+</div>
+<div class="photo"><img src="photo.jpg" width="640" height="768" alt="Portrait of Prajwal T D"></div>
+</header>
 
-  <section>
-    <h2>About Me</h2>
-    <p>
-      I am a Computer Science student with a strong interest in front-end web development.
-      I enjoy creating clean, responsive, and user-friendly websites using modern web technologies.
-      I am continuously improving my skills and building real-world projects.
-    </p>
-  </section>
+<section class="wrap ask" aria-labelledby="askh">
+<div class="panel">
+<h2 id="askh">Ask about me</h2>
+<div class="row" id="chips"></div>
+<form id="askf"><input id="q" aria-label="Your question" placeholder="For example: do you know MySQL?"><button>Ask</button></form>
+<div id="ans" aria-live="polite">Pick a question. Each answer points to where it comes from on this page.</div>
+</div>
+</section>
 
-  <section>
-    <h2>Skills</h2>
-    <ul>
-      <li>HTML & CSS</li>
-      <li>JavaScript (Basics)</li>
-      <li>Responsive Web Design</li>
-      <li>Python & MySQL</li>
-      <li>Power BI & Excel</li>
-      <li>Git & GitHub</li>
-    </ul>
-  </section>
+<section class="wrap" id="projects">
+<h2>Projects</h2>
+<article class="panel project" id="docchat">
+<div>
+<h3>Doc Chat</h3>
+<p>Ask questions about PDF, TXT and Markdown files and get answers with page-level citations.</p>
+<ul><li>Hybrid retrieval: BM25, TF-IDF, LSA and Reciprocal Rank Fusion</li><li>71 automated tests and 20 retrieval configurations evaluated</li><li>Built with FastAPI, deployed with Docker on Render</li></ul>
+<div class="row"><a class="btn primary" href="https://docchat-p4jy.onrender.com/">Open live demo</a><a class="btn" href="https://github.com/prajwal669/docchat">View code</a></div>
+</div>
+<div class="demo">
+<ol class="steps" id="steps"><li>Read the document</li><li>Split it into passages</li><li>Rank passages by several methods</li><li>Combine the rankings</li><li>Answer and cite the page</li></ol>
+<button type="button" id="runDoc">Show how it works</button>
+</div>
+</article>
+<article class="panel project" id="seva">
+<div>
+<h3>Seva</h3>
+<p>Emergency reporting with a citizen dashboard and an admin console, updated in real time.</p>
+<ul><li>Python aiohttp backend with 12 REST endpoints and WebSockets</li><li>GPS, OpenStreetMap and nearby hospital, police and fire lookup</li><li>MySQL schema, OTP login and activity log</li></ul>
+<a class="btn" href="https://github.com/prajwal669/seva-emergency-assistance">View code</a>
+</div>
+<div class="demo" id="map">
+<svg viewBox="0 0 320 200" role="img" aria-label="Illustration of a route from an emergency to a hospital">
+<path class="road" d="M0 150H320M60 0V200M0 60H320M220 0V200"/>
+<path id="route" d="M60 150H220V60H265"/>
+<circle id="ring" cx="60" cy="150" r="14"/><circle id="sos" cx="60" cy="150" r="10"/>
+<rect x="255" y="45" width="30" height="30" rx="6" fill="#2f45d8"/><path d="M270 51v18M261 60h18" stroke="#fff" stroke-width="5"/>
+</svg>
+<button type="button" id="runSos">Send a sample alert</button> <span id="sosMsg" aria-live="polite"></span>
+</div>
+</article>
+<article class="panel" id="yaksha">
+<h3>Yakshagana Loka</h3>
+<p>An Android app about Karnataka's traditional Yakshagana art form, built in Java during my Mindmatrix internship with Firebase Authentication, Cloud Firestore, Gemini 1.5 Flash and YouTube content.</p>
+</article>
+</section>
 
-  <section>
-    <h2>Projects</h2>
-    <div class="projects">
-      <div class="project-card">
-        <h3>Personal Portfolio Website</h3>
-        <p>Designed and deployed a responsive portfolio website using HTML, CSS, and GitHub Pages.</p>
-        <a href="https://github.com/prajwal669/portfolio" target="_blank"><i class="fab fa-github"></i> View on GitHub</ebsite using HTML, CSS, and GitHub Pages.</p>
-      </div>
-    </div>
-  </section>
+<section class="wrap" id="skills">
+<h2>Skills</h2>
+<div class="filters" id="filters"></div>
+<ul class="skills" id="list"></ul>
+</section>
 
-  <section>
-    <h2>Contact</h2>
-    <p>Email: <a href="mailto:prajwaltd992@gmail.com">prajwaltd992@gmail.com</a></p>
-    <p>LinkedIn: <a href="https://www.linkedin.com/in/prajwal-t-d" target="_blank">linkedin.com/in/prajwal-t-d</a></p>
-    <p>GitHub: <a href="https://github.com/prajwal669" target="_blank">github.com/prajwal669</a></p>
-  </section>
+<section class="wrap" id="experience">
+<h2>Experience and education</h2>
+<div class="time">
+<article><h3>Python Full Stack Development course</h3><p>Destination Career, Bengaluru. June 2026 to present. Python, Django, REST APIs and database-connected web apps.</p></article>
+<article><h3>Android and Gen AI Intern, Mindmatrix</h3><p>Bangalore. February to June 2026.</p></article>
+<article><h3>B.E. Computer Science and Business Systems</h3><p>Maharaja Institute of Technology, Mysore (VTU). Graduated 2026, CGPA 7.8.</p></article>
+<article><h3>AI/ML Intern, Intern Pe</h3><p>Four-week internship. May to June 2025.</p></article>
+</div>
+<p>I also took part in the Adobe India Hackathon 2025, attended an NSS camp and ran as a taluk-level athlete. I speak Kannada and English.</p>
+</section>
 
-  <footer>
-    <p>© 2025 Prajwal T D</p>
-  </footer>
+<section class="wrap" id="contact">
+<h2>Contact</h2>
+<p><a href="mailto:prajwaltd21@gmail.com">prajwaltd21@gmail.com</a> <button type="button" id="copy">Copy email</button></p>
+<form id="mail"><input id="name" required placeholder="Your name" aria-label="Your name"><textarea id="msg" required rows="5" placeholder="Your message" aria-label="Your message"></textarea><button class="primary">Open in your email app</button></form>
+</section>
+</main>
+<footer><div class="wrap">Prajwal T D, Mysuru</div></footer>
 
+<script>
+const $=s=>document.querySelector(s), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const root=document.documentElement, tb=$('#theme');
+function theme(t){root.dataset.theme=t;tb.textContent=t==='dark'?'Light mode':'Dark mode';try{localStorage.setItem('theme',t)}catch(e){}}
+let saved;try{saved=localStorage.getItem('theme')}catch(e){}
+theme(saved||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+tb.onclick=()=>theme(root.dataset.theme==='dark'?'light':'dark');
+
+const facts=[
+['What have you built?','Doc Chat, a document Q&A app; Seva, an emergency assistance web app; and Yakshagana Loka, an Android app.','projects','project build built app work'],
+['What are your skills?','Python, FastAPI, aiohttp, MySQL, JavaScript, REST APIs, WebSockets and RAG.','skills','skill python fastapi mysql javascript sql know tech django docker git rag ai'],
+['Any internships?','Android and Gen AI intern at Mindmatrix (2026) and AI/ML intern at Intern Pe (2025).','experience','intern experience worked job'],
+['What did you study?','B.E. in Computer Science and Business Systems from MIT Mysore, CGPA 7.8, graduated 2026.','experience','study studied college degree cgpa education graduate'],
+['How do I reach you?','Email prajwaltd21@gmail.com.','contact','contact email reach hire']];
+let timer;
+function answer(f){
+ clearInterval(timer);const a=$('#ans');a.textContent='';
+ const p=a.appendChild(document.createElement('p'));let i=0;
+ const done=()=>{if(!f[2])return;const b=a.appendChild(document.createElement('button'));b.type='button';b.textContent='Source: '+f[2]+' section';b.onclick=()=>{const s=document.getElementById(f[2]);s.scrollIntoView();s.classList.remove('hit');void s.offsetWidth;s.classList.add('hit')}};
+ if(calm){p.textContent=f[1];done();return}
+ timer=setInterval(()=>{p.textContent=f[1].slice(0,i+=2);if(i>=f[1].length){clearInterval(timer);done()}},18);
+}
+facts.forEach(f=>{const b=document.createElement('button');b.type='button';b.textContent=f[0];b.onclick=()=>answer(f);$('#chips').append(b)});
+$('#askf').onsubmit=e=>{e.preventDefault();const words=$('#q').value.toLowerCase().match(/[a-z]+/g)||[];
+ let best,n=0;facts.forEach(f=>{const s=words.filter(w=>f[3].split(' ').some(k=>w===k||w===k+'s')).length;if(s>n){n=s;best=f}});
+ answer(best||['','I don\'t have an answer for that here. Try one of the questions above, or email me.',''])};
+
+const skills={Languages:['Python','JavaScript'],Backend:['FastAPI','aiohttp','Django (learning)','SQLAlchemy','Pydantic','REST APIs','WebSockets'],'Web and mobile':['HTML','CSS','Android Studio','Leaflet'],Data:['MySQL','Firebase Firestore'],AI:['RAG','Retrieval evaluation','Google Gemini API'],Tools:['Git','GitHub','VS Code','MySQL Workbench','pytest','Docker']};
+Object.entries(skills).forEach(([g,l])=>l.forEach(s=>{const li=document.createElement('li');li.textContent=s;li.dataset.g=g;$('#list').append(li)}));
+['All',...Object.keys(skills)].forEach((g,i)=>{const b=document.createElement('button');b.type='button';b.textContent=g;b.setAttribute('aria-pressed',!i);
+ b.onclick=()=>{document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('#list li').forEach(li=>li.classList.toggle('off',g!=='All'&&li.dataset.g!==g))};$('#filters').append(b)});
+
+$('#runDoc').onclick=e=>{const li=[...document.querySelectorAll('#steps li')];e.target.disabled=true;let i=0;
+ const tick=()=>{li.forEach((x,j)=>x.classList.toggle('on',j===i));if(++i<li.length)setTimeout(tick,900);else e.target.disabled=false};tick()};
+let st;$('#runSos').onclick=()=>{const m=$('#map'),t=$('#sosMsg');m.classList.remove('go');void m.offsetWidth;m.classList.add('go');t.textContent='Alert sent (demo)';clearTimeout(st);st=setTimeout(()=>t.textContent='Route to hospital found (demo)',1800)};
+
+$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText('prajwaltd21@gmail.com');e.target.textContent='Email copied'}catch(x){e.target.textContent='Select the address to copy'}};
+$('#mail').onsubmit=e=>{e.preventDefault();location.href='mailto:prajwaltd21@gmail.com?subject='+encodeURIComponent('Message from '+$('#name').value)+'&body='+encodeURIComponent($('#msg').value)};
+
+const links=[...document.querySelectorAll('nav a')];
+addEventListener('scroll',()=>{const h=root.scrollHeight-innerHeight;$('#bar').style.width=(h?scrollY/h*100:0)+'%';
+ links.forEach(a=>{const r=$(a.hash).getBoundingClientRect();a.classList.toggle('on',r.top<200&&r.bottom>200)})},{passive:true});
+</script>
 </body>
 </html>
